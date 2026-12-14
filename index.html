@@ -1,0 +1,875 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Rayyan • Ulang Tahun ke-20 (6 Juli 2006 – 6 Juli 2026)</title>
+  <style>
+    :root {
+      --bg-navy: #0b1220;
+      --surface: #111a2e;
+      --surface-elevated: #16223c;
+      --border-gold: rgba(212, 175, 99, 0.25);
+      --border-gold-strong: rgba(231, 201, 130, 0.55);
+      --gold: #d4af63;
+      --gold-light: #e7c982;
+      --maroon: #7d1e2b;
+      --maroon-deep: #58131d;
+      --ivory: #f6f1e7;
+      --slate: #b9c2d3;
+      --danger: #e78a82;
+      --shadow: 0 22px 54px rgba(3, 6, 13, 0.58);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-navy);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 16% 14%, rgba(212, 175, 99, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(125, 30, 43, 0.2) 0%, transparent 44%),
+        radial-gradient(circle at 75% 88%, rgba(212, 175, 99, 0.09) 0%, transparent 46%),
+        linear-gradient(165deg, #0b1220 0%, #0f182b 55%, #0b1220 100%);
+    }
+
+    /* Kanvas partikel bintang dan konfeti — tidak pernah menghalangi klik */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .app-root {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      display: none;
+      width: 100%;
+      flex: 1;
+      padding: 24px 16px 48px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage.is-active {
+      display: flex;
+      flex-direction: column;
+      animation: stageFade 0.28s ease;
+    }
+
+    @keyframes stageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 99, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Tombol umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0b1220;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(3, 6, 13, 0.42);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(22, 34, 60, 0.72);
+      color: var(--ivory);
+      border-color: var(--border-gold);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      background: rgba(28, 43, 75, 0.92);
+    }
+
+    .btn-maroon {
+      background: linear-gradient(135deg, #952534 0%, var(--maroon) 100%);
+      color: var(--ivory);
+      border-color: rgba(231, 201, 130, 0.38);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+    }
+
+    /* ================= STAGE 1: LAYAR KUNCI PIN ================= */
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 32px 24px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .lock-title {
+      margin: 14px 0 4px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 5vw, 2.15rem);
+      color: var(--ivory);
+      font-weight: 700;
+    }
+
+    .lock-edition {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0 10px;
+    }
+
+    .pin-dots.shake {
+      animation: dotShake 0.36s ease;
+    }
+
+    @keyframes dotShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      45% { transform: translateX(8px); }
+      70% { transform: translateX(-5px); }
+      90% { transform: translateX(5px); }
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pin-dot.is-filled {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: scale(1.14);
+      box-shadow: 0 0 0 4px rgba(212, 175, 99, 0.22);
+    }
+
+    .pin-dot.is-error {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .lock-hint {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .pin-status {
+      min-height: 22px;
+      margin: 6px 0 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .pin-status.is-error {
+      color: var(--danger);
+    }
+
+    .pin-status.is-ok {
+      color: var(--gold-light);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 296px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-elevated);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .key-btn:hover {
+      border-color: var(--gold-light);
+      background: #1c2c4d;
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .key-btn.key-fn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 99, 0.11);
+    }
+
+    /* ================= STAGE 2: AMPLOP BERSEGEL LILIN ================= */
+    .envelope-container {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .envelope-title {
+      margin: 14px 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4.4vw, 2.1rem);
+      color: var(--ivory);
+    }
+
+    .envelope-sub {
+      margin: 0 0 24px;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(372px, 92vw);
+      height: 248px;
+      margin: 0 auto 24px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #15213b 0%, #0e1628 100%);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #1c2c4d 0%, #131e36 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid var(--border-gold);
+      transform-origin: top center;
+      transition: transform 0.36s ease;
+      z-index: 2;
+    }
+
+    .envelope-box.is-opening .env-flap {
+      transform: rotateX(155deg);
+    }
+
+    .env-address {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 22px;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .env-address strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ivory);
+    }
+
+    .env-address span {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 28%, #9d2938 0%, var(--maroon) 62%, var(--maroon-deep) 100%);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      z-index: 4;
+      box-shadow: 0 12px 26px rgba(3, 6, 13, 0.55), inset 0 2px 6px rgba(255, 240, 214, 0.22);
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .envelope-box.is-opening .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.76);
+    }
+
+    /* ================= STAGE 3: KARTU UTAMA ================= */
+    #stage-main {
+      padding: 0 0 56px;
+      justify-content: flex-start;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+    }
+
+    .volume-slider {
+      width: 68px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 860px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn.is-active {
+      background: var(--gold);
+      color: #0b1220;
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+      animation: stageFade 0.24s ease;
+    }
+
+    .card-surface {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 3.6vw, 1.82rem);
+      color: var(--gold-light);
+    }
+
+    .section-sub {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    /* Tab Surat */
+    .letter-text {
+      min-height: 160px;
+      white-space: pre-line;
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      line-height: 1.88;
+      color: var(--ivory);
+      margin: 0 0 24px;
+    }
+
+    .letter-sign {
+      border-top: 1px solid var(--border-gold);
+      padding-top: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .letter-sign span {
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .letter-sign strong {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--gold-light);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Tab Kue & Lilin */
+    .cake-center {
+      text-align: center;
+    }
+
+    .cake-btn {
+      display: inline-block;
+      width: min(320px, 86vw);
+      margin: 4px auto 14px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlicker 1.4s ease-in-out infinite alternate;
+      transition: opacity 0.28s ease;
+    }
+
+    .flame-delay {
+      animation-delay: 0.25s;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: rotate(-3deg) scaleY(0.95); }
+      100% { transform: rotate(3deg) scaleY(1.06); }
+    }
+
+    .smoke {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .cake-btn.is-blown .flame {
+      opacity: 0;
+      animation: none;
+    }
+
+    .cake-btn.is-blown .smoke {
+      animation: smokeUp 1.5s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.72; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.65); }
+    }
+
+    .wish-banner {
+      margin: 8px auto 20px;
+      max-width: 540px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 99, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--ivory);
+      font-size: 0.94rem;
+    }
+
+    .wish-banner.is-lit-done {
+      background: rgba(125, 30, 43, 0.34);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Tab Polaroid */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .polaroid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .polaroid-card {
+      width: 100%;
+      height: 302px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-card.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 12px 12px 14px;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      height: 196px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-navy);
+      border: 1px solid rgba(212, 175, 99, 0.18);
+    }
+
+    .polaroid-frame img,
+    .polaroid-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .polaroid-date {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 22px;
+      background: linear-gradient(160deg, #172440 0%, #0e1628 100%);
+    }
+
+    .polaroid-back h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--gold-light);
+    }
+
+    .polaroid-back p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ivory);
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    /* Tab Kotak Harapan */
+    .wish-form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      background: var(--bg-navy);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.2);
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .wish-item {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wish-item.is-done {
+      opacity: 0.72;
+      border-color: rgba(231, 201, 130, 0.45);
+    }
+
+    .wish-item.is-done .wish-body {
+      text-decoration: line-through;
+    }
+
+    .wish-body {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ivory);
+    }
+
+    .wish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wish-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+
+    /* Modal Sesuaikan Kartu */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 8, 15, 0.74);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      color: var(--gold-light);
+    }
+
+    .modal-form {
